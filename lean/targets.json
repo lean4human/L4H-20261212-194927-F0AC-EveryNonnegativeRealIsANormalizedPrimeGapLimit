@@ -24,6 +24,30 @@
           "value": "证明给出每个指定非负实数的收敛子列。否证意味着至少有一个有限的非负实数无法由这种子列得到。"
         }
       },
+      "review": {
+        "boundary_cases": "The first permitted rank is two, where the logarithm is positive. Zero is included as a limit and is known. Erdős's particular value one is included and remains unverified by the cited partial results. The extended point of positive infinity is outside ℝ.",
+        "correspondence": {
+          "conclusion": "For each such C, the normalized consecutive prime gap along the witness converges to C in the real topology.",
+          "correspondence": "Every positive-radius neighborhood of any nonnegative C contains an open subinterval of the positive axis. If the normalized gap values are dense there, any finite prefix can be excluded by choosing a smaller open subinterval avoiding its finitely many values. Recursively choosing a larger rank in neighborhoods of radii tending to zero gives the required strict subsequence, including at C = 0. Conversely convergence to each positive C gives a gap value in every open subinterval of the positive axis.",
+          "definitions": "The nth prime has rank one at the prime 2. The kth sequence term divides the difference of the primes at ranks k + 1 and k by the natural logarithm of k.",
+          "hypotheses": "The target quantifies over finite real C with C ≥ 0. The witness is a strictly increasing sequence of natural ranks whose first term is at least two.",
+          "reviewer": "site-review-QYpdTZ0aRExpsUChbtet11XZPSoYTM6D-ABZrxH4KvQ",
+          "scope": "The finite limit set is asserted to equal the full nonnegative real half-line. The extended point of positive infinity already follows from Westzynthius. The distribution-function question in Erdős's 1957 paper is a separate problem. https://www.erdosproblems.com/5",
+          "source_statement": "Page 4 of Erdős's Varenna proceedings conjectures that the gap between consecutive primes, divided by the logarithm of the earlier prime's rank, is dense on the positive real axis. Section A, item 4 of the 1957 paper asks the density question with denominator log p_n, followed by a separate distribution-function question. The 1965 restatement on page 202 uses denominator log n. https://users.renyi.hu/~p_erdos/1955-12.pdf#page=4 https://users.renyi.hu/~p_erdos/1957-13.pdf#page=2 https://users.renyi.hu/~p_erdos/1965-17.pdf#page=8"
+        },
+        "dependencies": "The target uses Nat.nth, Nat.Prime, StrictMono, Real.log and ordinary filter convergence from Mathlib. Infinitude of the primes justifies the indexing. The prime number theorem connects the two logarithmic normalizations in the literature. The fixed Formal Conjectures declaration at 9bc65daced6ad17f08f3fada894af359ce75c38b poses the same main conjecture and leaves its proof open. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/5.lean#L56-L97",
+        "domains": "The prime ranks and the subsequence indices are natural numbers. Prime values are cast to real numbers before subtraction, and both the normalization and the limit are real.",
+        "evidence": {
+          "audit_sha256": "f788ddf1b023fd5522e727b556bf9d0153d4b493c8dc15b638a56299394d43e4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d19c76d09bbfc07d3a62f2088d638c9be6a8e2ab065a53627aac49f7132ceee"
+        },
+        "nonvacuity": "The domain of C includes zero and every positive real. Strictly increasing rank sequences starting at two exist. The demand for convergence to each specified C is the substantive conjecture.",
+        "preparer": "site-publication-475d3f66cba086d20932ffe948707151d3343dd5",
+        "reviewer": "site-review-QYpdTZ0aRExpsUChbtet11XZPSoYTM6D-ABZrxH4KvQ",
+        "source_sha256": "f4d934b681004427ece101566a7d4368467ec29052956b7d834e58b31a298ce1",
+        "target_digest": "d99c033fda71ba5626dd0ba5763d0da03f3d64af174af5a5ca4cd603c87f7782"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "475d3f66cba086d20932ffe948707151d3343dd5",
         "sha256": "f4d934b681004427ece101566a7d4368467ec29052956b7d834e58b31a298ce1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d99c033fda71ba5626dd0ba5763d0da03f3d64af174af5a5ca4cd603c87f7782"
     }
   }
