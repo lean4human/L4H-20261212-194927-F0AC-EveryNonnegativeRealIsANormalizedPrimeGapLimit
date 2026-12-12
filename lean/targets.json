@@ -31,8 +31,8 @@
         "locator": "Varenna proceedings, 1955, page 4. Density conjecture immediately before the positive-measure theorem.",
         "path": "README.md",
         "prior_credit": "Westzynthius proved the infinite limit. Erdős and Ricci established positive measure independently. Goldston, Pintz and Yıldırım proved that zero is a limit point. Pintz proved that a whole interval starting at zero consists of limit points. Merikoski gave a uniform one-third measure bound and bounded gaps between limit points.",
-        "revision": "5037843305f34714f151167d051bf8e4ec334378",
-        "sha256": "9e267eb859cdee83b224b19d5a6228bf30e30d2546c1b3e450528526bd39c642"
+        "revision": "475d3f66cba086d20932ffe948707151d3343dd5",
+        "sha256": "f4d934b681004427ece101566a7d4368467ec29052956b7d834e58b31a298ce1"
       },
       "state": "preparing",
       "target_digest": "d99c033fda71ba5626dd0ba5763d0da03f3d64af174af5a5ca4cd603c87f7782"
