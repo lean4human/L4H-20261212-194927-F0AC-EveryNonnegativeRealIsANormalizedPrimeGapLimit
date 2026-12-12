@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p_n$ be the $n$th prime in increasing order, with $p_1=2$.",
+      "id": "prime-indexing",
+      "lean_fragment": "let p : ℕ → ℕ := fun k => Nat.nth Nat.Prime (k - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonnegative real number $C$",
+      "id": "finite-nonnegative-limit",
+      "lean_fragment": "∀ C : ℝ, 0 ≤ C →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a strictly increasing sequence of integers $n_1<n_2<\\cdots$",
+      "id": "strict-subsequence",
+      "lean_fragment": "∃ n : ℕ → ℕ, StrictMono n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $n_1\\ge 2$",
+      "id": "initial-index",
+      "lean_fragment": "2 ≤ n 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The logarithm $\\log$ is natural.",
+      "id": "natural-logarithm",
+      "lean_fragment": "Real.log (n i : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{i\\to\\infty}\\frac{p_{n_i+1}-p_{n_i}}{\\log n_i}=C.$$",
+      "id": "normalized-gap-limit",
+      "lean_fragment": "Filter.Tendsto\n      (fun i => ((p (n i + 1) : ℝ) - (p (n i) : ℝ)) / Real.log (n i : ℝ))\n      Filter.atTop (nhds C)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-475d3f66cba086d20932ffe948707151d3343dd5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean formulation gives each prescribed nonnegative real its own strictly increasing sequence of prime indices. A proof would supply the required convergence for every such real. A refutation would establish that some finite nonnegative real is missing from the limit set.",
+      "credit": "Paul Erdős posed the density conjecture. Erdős and Giovanni Ricci independently established positive measure for the limit set. Goldston, Pintz and Yıldırım established zero as a limit point. János Pintz proved that a whole interval starting at zero consists of limit points. Jori Merikoski gave a uniform one-third measure bound on intervals starting at zero and proved that gaps between limit points are bounded. Erik Westzynthius established the existence of a subsequence diverging to positive infinity.",
+      "motivation": "Dividing consecutive prime gaps by the natural logarithm of the earlier prime’s index puts them on the scale of the average gap. Erdős asked whether gaps on that scale can approach any prescribed nonnegative size arbitrarily far along the primes.",
+      "statement": "For every nonnegative real number $C$, there exists a strictly increasing sequence of integers $n_1<n_2<\\cdots$ with $n_1\\ge 2$ such that\n\n$$\\lim_{i\\to\\infty}\\frac{p_{n_i+1}-p_{n_i}}{\\log n_i}=C.$$",
+      "title": "Erdős’s conjecture on limit points of normalized prime gaps"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求针对每个指定的非负实数选出一条严格递增的素数序号子列。证明将给出所有这些实数所需的收敛性，否证将确立至少有一个有限非负实数不属于该极限点集。",
+      "credit": "保罗·埃尔德什提出了稠密性猜想。埃尔德什与乔瓦尼·里奇各自证明了极限点集具有正测度。戈德斯顿、平茨和耶尔德勒姆证明了零是极限点。亚诺什·平茨证明了从零开始的一整段区间都由极限点组成。约里·梅里科斯基给出了从零开始的区间内至少三分之一的统一测度下界，并证明了极限点之间的空隙长度有统一上界。埃里克·韦斯特青修斯证明了存在趋于正无穷的子列。",
+      "motivation": "用前一个素数序号的自然对数去除相邻素数的间隔，可以按平均间隔的尺度比较这些差值。埃尔德什想知道，沿着素数序列走得任意远之后，归一化间隔能否仍然任意逼近每个指定的非负大小。",
+      "statement": "对每个非负实数 $C$，都存在严格递增的整数序列 $n_1<n_2<\\cdots$，满足 $n_1\\ge 2$，使得\n\n$$\\lim_{i\\to\\infty}\\frac{p_{n_i+1}-p_{n_i}}{\\log n_i}=C.$$",
+      "title": "埃尔德什关于归一化素数间隔极限点的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-194927-F0AC-EveryNonnegativeRealIsANormalizedPrimeGapLimit",
+  "review_scope": {
+    "boundary_cases": "The first permitted rank is two, where the logarithm is positive. Zero is included as a limit and is known. Erdős's particular value one is included and remains unverified by the cited partial results. The extended point of positive infinity is outside ℝ.",
+    "correspondence": {
+      "conclusion": "For each such C, the normalized consecutive prime gap along the witness converges to C in the real topology.",
+      "correspondence": "Every positive-radius neighborhood of any nonnegative C contains an open subinterval of the positive axis. If the normalized gap values are dense there, any finite prefix can be excluded by choosing a smaller open subinterval avoiding its finitely many values. Recursively choosing a larger rank in neighborhoods of radii tending to zero gives the required strict subsequence, including at C = 0. Conversely convergence to each positive C gives a gap value in every open subinterval of the positive axis.",
+      "definitions": "The nth prime has rank one at the prime 2. The kth sequence term divides the difference of the primes at ranks k + 1 and k by the natural logarithm of k.",
+      "hypotheses": "The target quantifies over finite real C with C ≥ 0. The witness is a strictly increasing sequence of natural ranks whose first term is at least two.",
+      "reviewer": "site-review-QYpdTZ0aRExpsUChbtet11XZPSoYTM6D-ABZrxH4KvQ",
+      "scope": "The finite limit set is asserted to equal the full nonnegative real half-line. The extended point of positive infinity already follows from Westzynthius. The distribution-function question in Erdős's 1957 paper is a separate problem. https://www.erdosproblems.com/5",
+      "source_statement": "Page 4 of Erdős's Varenna proceedings conjectures that the gap between consecutive primes, divided by the logarithm of the earlier prime's rank, is dense on the positive real axis. Section A, item 4 of the 1957 paper asks the density question with denominator log p_n, followed by a separate distribution-function question. The 1965 restatement on page 202 uses denominator log n. https://users.renyi.hu/~p_erdos/1955-12.pdf#page=4 https://users.renyi.hu/~p_erdos/1957-13.pdf#page=2 https://users.renyi.hu/~p_erdos/1965-17.pdf#page=8"
+    },
+    "dependencies": "The target uses Nat.nth, Nat.Prime, StrictMono, Real.log and ordinary filter convergence from Mathlib. Infinitude of the primes justifies the indexing. The prime number theorem connects the two logarithmic normalizations in the literature. The fixed Formal Conjectures declaration at 9bc65daced6ad17f08f3fada894af359ce75c38b poses the same main conjecture and leaves its proof open. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/5.lean#L56-L97",
+    "domains": "The prime ranks and the subsequence indices are natural numbers. Prime values are cast to real numbers before subtraction, and both the normalization and the limit are real.",
+    "nonvacuity": "The domain of C includes zero and every positive real. Strictly increasing rank sequences starting at two exist. The demand for convergence to each specified C is the substantive conjecture.",
+    "preparer": "site-publication-475d3f66cba086d20932ffe948707151d3343dd5",
+    "reviewer": "site-review-QYpdTZ0aRExpsUChbtet11XZPSoYTM6D-ABZrxH4KvQ",
+    "source_sha256": "f4d934b681004427ece101566a7d4368467ec29052956b7d834e58b31a298ce1",
+    "target_digest": "d99c033fda71ba5626dd0ba5763d0da03f3d64af174af5a5ca4cd603c87f7782"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Varenna proceedings, 1955, page 4. Density conjecture immediately before the positive-measure theorem.",
+    "path": "README.md",
+    "prior_credit": "Westzynthius proved the infinite limit. Erdős and Ricci established positive measure independently. Goldston, Pintz and Yıldırım proved that zero is a limit point. Pintz proved that a whole interval starting at zero consists of limit points. Merikoski gave a uniform one-third measure bound and bounded gaps between limit points.",
+    "revision": "475d3f66cba086d20932ffe948707151d3343dd5",
+    "sha256": "f4d934b681004427ece101566a7d4368467ec29052956b7d834e58b31a298ce1"
+  },
+  "source_digest": "f4d934b681004427ece101566a7d4368467ec29052956b7d834e58b31a298ce1",
+  "sources": {
+    "README.md": {
+      "sha256": "f4d934b681004427ece101566a7d4368467ec29052956b7d834e58b31a298ce1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet p : ℕ → ℕ := fun k => Nat.nth Nat.Prime (k - 1)\n∀ C : ℝ, 0 ≤ C →\n  ∃ n : ℕ → ℕ, StrictMono n ∧ 2 ≤ n 0 ∧\n    Filter.Tendsto\n      (fun i => ((p (n i + 1) : ℝ) - (p (n i) : ℝ)) / Real.log (n i : ℝ))\n      Filter.atTop (nhds C)\n)\n",
+    "state": "preparing",
+    "target_digest": "d99c033fda71ba5626dd0ba5763d0da03f3d64af174af5a5ca4cd603c87f7782"
+  },
+  "target_id": "proposition"
+}
