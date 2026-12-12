@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The convention for the unused rank zero has no effect. At rank 2 the numerator is 5 minus 3.",
+      "clause": "prime-indexing",
+      "conclusion": "The two prime ranks in the numerator differ by exactly one and give consecutive primes.",
+      "definitions": "Nat.nth enumerates the prime predicate in increasing order with zero-based ranks, so Nat.nth Nat.Prime (k - 1) gives the one-based prime p_k and p_1 equals 2.",
+      "dependencies": "The identification uses the zero-based convention for Nat.nth and infinitude of the primes.",
+      "hypotheses": "The indices used in the normalized gap are n i and n i + 1, with n i at least 2.",
+      "nonvacuity": "There are infinitely many primes, so the increasing enumeration supplies a prime at every rank occurring in the statement.",
+      "quantifiers": "The local definition assigns a prime to each positive integer rank k used in the statement.",
+      "scope_and_credit": "This enumeration implements the prime sequence in Erdős's Varenna proceedings, page 4. https://users.renyi.hu/~p_erdos/1955-12.pdf#page=4",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The assertion includes C = 0 and C = 1 and has no finite upper cutoff.",
+      "clause": "finite-nonnegative-limit",
+      "conclusion": "The conclusion requires convergence to the prescribed C itself.",
+      "definitions": "The type ℝ specifies finite real limits.",
+      "dependencies": "The order on ℝ and the neighborhood filter at C determine the domain and the meaning of finite convergence.",
+      "hypotheses": "The hypothesis 0 ≤ C admits every finite nonnegative real number, including zero.",
+      "nonvacuity": "The hypothesis applies at zero, at one and at arbitrarily large finite real values.",
+      "quantifiers": "For each real number C satisfying 0 ≤ C, the proposition requires a possibly C-dependent subsequence.",
+      "scope_and_credit": "Goldston, Pintz and Yıldırım established the case C = 0 in Primes in tuples I. Erdős singled out C = 1 on page 4, and the reviewed references supply no proof for that value. Westzynthius established the separate extended limit of positive infinity. https://annals.math.princeton.edu/2009/170-2/p10 https://users.renyi.hu/~p_erdos/1955-12.pdf#page=4 https://www.erdosproblems.com/5",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adding one to the starting index of the enumeration of the subsequence has no effect on its limit.",
+      "clause": "strict-subsequence",
+      "conclusion": "The selected ranks tend to infinity, so the formula is evaluated along a genuine subsequence of the sequence of normalized gaps.",
+      "definitions": "StrictMono n means that n i < n j whenever i < j. The first sequence index is 0 in Lean and 1 in the manuscript.",
+      "dependencies": "A strictly increasing sequence of natural numbers satisfies n i ≥ n 0 + i and therefore tends to infinity.",
+      "hypotheses": "The strict increase applies to the selected prime ranks.",
+      "nonvacuity": "The function n i = i + 2 satisfies the rank conditions. Convergence to C is a separate mathematical requirement on the chosen function.",
+      "quantifiers": "For every admissible C there is a function n from the natural numbers to the natural numbers.",
+      "scope_and_credit": "The fixed Formal Conjectures statement erdos_5 imposes the same strict subsequence condition. https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/5.lean#L74-L86",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound removes the singular denominator log 1 and also excludes rank 0 from the natural-number index domain.",
+      "clause": "initial-index",
+      "conclusion": "Every rank entering the quotient is at least 2, and its natural logarithm is strictly positive.",
+      "definitions": "The expression n 0 in Lean is the first selected prime rank, denoted by n_1 in the manuscript.",
+      "dependencies": "Strict increase gives n i ≥ n 0, and the natural logarithm is positive on reals greater than one.",
+      "hypotheses": "The witness must satisfy both StrictMono n and 2 ≤ n 0.",
+      "nonvacuity": "Every strictly increasing witness has a tail with ranks at least 2, and dropping its finite prefix preserves its limit.",
+      "quantifiers": "The lower bound holds at the first term of the witness sequence and therefore at every selected rank.",
+      "scope_and_credit": "The cutoff gives the frozen statement the same tail limit points as Erdős's logarithmic normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank 2 this denominator is log 2 and the normalized gap is 2 divided by log 2.",
+      "clause": "natural-logarithm",
+      "conclusion": "The normalized gap divides by the logarithm of the rank n i, as on page 4 of Erdős's source.",
+      "definitions": "Real.log (n i : ℝ) is the natural logarithm of the selected integer prime rank after conversion to a real number.",
+      "dependencies": "The prime number theorem gives p_k asymptotic to k log k and hence log p_k divided by log k tends to 1. Multiplication and division by this factor preserve all finite subsequential limits for results stated with denominator log p_k.",
+      "hypotheses": "Every rank passed to Real.log is at least 2.",
+      "nonvacuity": "The denominator is positive along every admissible sequence, so division has its usual real meaning.",
+      "quantifiers": "The denominator is evaluated for every selected index i.",
+      "scope_and_credit": "Pintz's Theorem 3 uses the rank logarithm directly. The prime number theorem transfers Merikoski's results with the prime logarithm to the same finite limit set. https://arxiv.org/pdf/1305.6289v1#page=4 https://arxiv.org/pdf/1811.03008v3#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numeral 1 in p (n i + 1) advances the prime rank by one. Positive individual gaps can have zero as a limit.",
+      "clause": "normalized-gap-limit",
+      "conclusion": "The target nhds C expresses ordinary real convergence. For each positive epsilon, all sufficiently late normalized gaps on the subsequence lie within epsilon of C.",
+      "definitions": "The function in Filter.Tendsto takes the gap between p_(n i + 1) and p_(n i), with both primes cast to ℝ before subtraction, and divides it by Real.log (n i : ℝ).",
+      "dependencies": "The interpretation uses ordinary real convergence along Filter.atTop. In the fixed upstream primeGap definition, a zero-based rank m has the same numerator as the frozen one-based rank m + 1. After deleting initial terms, the quotient in the frozen statement is the upstream quotient multiplied by log m divided by log (m + 1), which tends to 1.",
+      "hypotheses": "The sequence of ranks is strictly increasing and starts at a rank of at least 2.",
+      "nonvacuity": "The rank conditions alone leave the limit to be proved. The case C = 0 supplies a known instance, and the full statement permits a refutation by a single finite nonnegative real without such a subsequence.",
+      "quantifiers": "For every admissible C the selected sequence must converge to C as its sequence index runs to infinity.",
+      "scope_and_credit": "Pintz's Theorem 3 puts the entire interval [0,c] in the limit set for an ineffective c > 0. Merikoski's Theorem 1 gives at least one pairwise difference from any four ordered reals. Corollary 2 gives measure at least T/3 in [0,T] for every T > 0, and Corollary 3 gives a limit point in every nonnegative interval of a fixed ineffective length. These conclusions leave the full membership assertion open. https://arxiv.org/pdf/1305.6289v1#page=4 https://arxiv.org/pdf/1811.03008v3#page=2",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d19c76d09bbfc07d3a62f2088d638c9be6a8e2ab065a53627aac49f7132ceee",
+  "repository": "lean4human/L4H-20261212-194927-F0AC-EveryNonnegativeRealIsANormalizedPrimeGapLimit",
+  "reviewer_operation": "site-review-QYpdTZ0aRExpsUChbtet11XZPSoYTM6D-ABZrxH4KvQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On page 4 of the 1955 Varenna proceedings Erdős writes that the normalized sequence appears everywhere dense in (0,∞), then proves positive measure for the limit set and records that he could not determine whether 1 is a limit point. For every nonnegative real C and every positive epsilon, the epsilon-neighborhood of C contains an open interval of positive reals. Removing the finitely many values in a given prefix still leaves an open subinterval, so density produces an index beyond that prefix. Choosing epsilon tending to zero and advancing the prefix after each choice yields the strict subsequence in the frozen statement. Conversely, a subsequence converging to each positive C entails density of the values. Positivity of the gaps and of the permitted denominators gives only nonnegative finite limits, so the target captures equality with the whole nonnegative half-line. The extended endpoint of positive infinity in Erdős Problems 5 is already known by Westzynthius. The fixed upstream main conjecture has the same finite limits after shifting zero-based prime ranks to one-based ranks, since log m divided by log (m + 1) tends to 1. For papers with denominator log p_n, the prime number theorem gives log p_n divided by log n tending to 1, which preserves finite limits on strict subsequences in both directions. Erdős and Ricci established positive measure, and Hildebrand and Maier obtained a linear lower bound for the measure in [0,T] for sufficiently large T, giving arbitrarily large finite limit points. Goldston, Pintz and Yıldırım proved the zero case, and Pintz's Theorem 3 proves inclusion of a full interval from zero to some ineffective positive constant. Merikoski's corrected preprint gives the difference theorem, the uniform measure bound and the bounded-gap conclusion, which are partial results for the whole half-line conjecture. Banks, Freiberg and Maynard's introduction also reports that Goldston and Ledoan found infinitely many limit points in the interval [1/2000,3/4], which gives existence within that interval. The reviewed literature supplies no resolution of the full assertion or proof that the particular value 1 is a limit point. https://users.renyi.hu/~p_erdos/1955-12.pdf#page=4 https://www.erdosproblems.com/5 https://arxiv.org/pdf/1404.5094v2#page=2 https://annals.math.princeton.edu/2009/170-2/p10 https://arxiv.org/pdf/1305.6289v1#page=4 https://arxiv.org/pdf/1811.03008v3#page=2",
+  "source_digest": "f4d934b681004427ece101566a7d4368467ec29052956b7d834e58b31a298ce1",
+  "target_id": "proposition"
+}
